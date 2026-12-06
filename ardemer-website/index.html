@@ -6,12 +6,15 @@
     <meta name="description" content="Ambercrust — specialty pastries, affordable coffee, and a welcoming place to study and connect in Dologon, Maramag, Bukidnon.">
     <title>Ambercrust | A Taste of Warmth</title>
 
+
+    <!-- Styles and script, both loaded from sibling folders -->
     <link rel="stylesheet" href="../css/styles.css">
     <script src="../javascript/script.js" defer></script>
 </head>
 
 <body>
 
+  <!-- ===== Header: logo, phone menu button, nav links ===== -->
 <header class="site-header" id="top">
   <a class="brand" href="#top" aria-label="Ambercrust home">
     <span class="brand-mark">A<span>.</span></span>
@@ -20,10 +23,13 @@
     </span>
   </a>
 
+  <!-- Only visible on phones, script.js toggles the nav with it -->
+
   <button class="nav-toggle" type="button" id="menu-button" aria-expanded="false" aria-controls="main-nav">
     Menu
   </button>
 
+  <!-- Each link jumps to a section below by its id -->
   <nav class="main-nav" id="main-nav" aria-label="Main navigation">
     <a href="#home">Home</a>
     <a href="#story">Our Story</a>
@@ -38,7 +44,7 @@
 </header>
 
 <main>
-
+<!-- ===== Hero: first thing visitors see ===== -->
   <section class="hero" id="home">
     <div class="hero-image" role="img" aria-label="Freshly baked bread and pastries"></div>
     <div class="hero-shade"></div>
@@ -62,7 +68,7 @@
     </div>
   </section>
 
-
+<!-- ===== Our Story: who Ambercrust is ===== -->
   <section class="intro section-pad" id="story">
     <div class="intro-label">
       <p class="eyebrow">THE AMBERCRUST STORY</p>
@@ -96,6 +102,7 @@
     </div>
   </section>
 
+  <!-- ===== Menu: items, prices, allergens ===== -->
 
   <section class="offerings section-pad" id="menu">
 
@@ -112,6 +119,7 @@
       </p>
     </div>
 
+    <!-- Pastries: each card has photo, name, price, short text, allergen tag -->
     <div class="menu-category">
       <div class="category-heading">
         <span>FRESHLY BAKED</span>
@@ -171,6 +179,7 @@
       </div>
     </div>
 
+    <!-- Drinks: same card layout as the pastries -->
 
     <div class="menu-category">
       <div class="category-heading">
@@ -243,6 +252,7 @@
       </div>
     </div>
 
+    <!-- Allergen guide: what each allergen is and where it shows up, plus a disclaimer -->
     <div class="allergen-section">
       <div class="allergen-heading">
         <p class="eyebrow">YOUR SAFETY MATTERS</p>
@@ -295,10 +305,15 @@
 
   </section>
 
+  <!-- ===== Quote band: slogan break between sections ===== -->
+
   <section class="quote-band">
     <p>Good pastry. Good coffee.<br><em>A stronger sense of community.</em></p>
     <span>THE AMBERCRUST WAY</span>
   </section>
+
+
+  <!-- ===== Values: three principles, numbered I to III ===== -->
 
   <section class="values section-pad" id="values">
     <div class="section-heading values-heading">
@@ -351,7 +366,7 @@
     </div>
   </section>
 
-
+  <!-- ===== Services: four cards, each linking to a related section ===== -->
   <section class="services section-pad" id="services">
     <div class="services-heading">
       <p class="eyebrow light">MORE THAN A CAFÉ</p>
@@ -403,7 +418,7 @@
     </div>
   </section>
 
-
+  <!-- ===== Feedback: form on the left, saved reviews on the right (handled by script.js) ===== -->
   <section class="feedback section-pad" id="feedback">
     <div class="section-heading">
       <div>
@@ -417,6 +432,9 @@
     </div>
 
     <div class="two-columns">
+
+      <!-- novalidate: script.js does the checking and shows its own error text -->
+
       <form id="feedback-form" class="simple-form" novalidate>
         <label for="fb-name">Name</label>
         <input type="text" id="fb-name" placeholder="Your name">
@@ -424,11 +442,11 @@
         <label for="fb-rating">Rating</label>
         <select id="fb-rating">
           <option value="">Choose a rating</option>
-          <option value="5">5 - Excellent</option>
-          <option value="4">4 - Very good</option>
-          <option value="3">3 - Good</option>
-          <option value="2">2 - Fair</option>
-          <option value="1">1 - Poor</option>
+          <option value="5">5 - Excellent, will come again!</option>
+          <option value="4">4 - Very good!</option>
+          <option value="3">3 - Preferably Good!</option>
+          <option value="2">2 - Fair, Not my preference.</option>
+          <option value="1">1 - Poor, Needs improvement.</option>
         </select>
 
         <label for="fb-comment">Comment</label>
@@ -437,6 +455,8 @@
         <button class="button button-dark" type="submit">Submit feedback</button>
         <p class="form-message" id="feedback-message"></p>
       </form>
+
+      <!-- Average rating and review list, filled in by script.js -->
 
       <div>
         <h3>What customers say</h3>
@@ -447,6 +467,7 @@
   </section>
 
 
+   <!-- ===== Contact: email, phone, business details ===== -->
   <section class="contact section-pad" id="contact">
     <div class="section-heading">
       <div>
@@ -459,6 +480,9 @@
         Reach us by email or phone and we will reply as soon as we can.
       </p>
     </div>
+
+
+    <!-- mailto and tel links open the email app or dialer on tap -->
 
     <div class="two-columns">
       <div class="company-info">
@@ -479,6 +503,7 @@
   </section>
 
 
+   <!-- ===== Visit: address, Google Maps button, café photo ===== -->
   <section class="visit section-pad" id="visit">
     <div class="visit-copy">
       <p class="eyebrow">COME FIND YOUR CORNER</p>
@@ -501,6 +526,8 @@
         </div>
       </div>
 
+      <!-- Opens a Google Maps search in a new tab -->
+
       <a class="button button-dark"
          href="https://www.google.com/maps/search/?api=1&query=Purok+1+Dologon+Maramag+Bukidnon"
          target="_blank" rel="noopener">
@@ -511,6 +538,8 @@
     <div class="visit-image">
       <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1400&q=85" alt="Cozy café interior with warm lighting">
 
+      <!-- White tag on the photo's corner -->
+
       <div class="image-stamp">
         <span>AMBERCRUST</span>
         <strong>Stay a<br>little longer.</strong>
@@ -519,6 +548,9 @@
   </section>
 
 </main>
+
+
+<!-- ===== Footer: logo, tagline, copyright line ===== -->
 
 <footer class="site-footer">
   <a class="brand footer-brand" href="#top">

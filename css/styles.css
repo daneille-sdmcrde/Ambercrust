@@ -1,3 +1,5 @@
+/* ===== Colors and font, change them here and the whole site follows ===== */
+
 :root {
   --text: #2b2b2b;
   --muted: #6a5f56;
@@ -8,9 +10,13 @@
   --font: Arial, Helvetica, sans-serif;
 }
 
+/* Padding stays inside the width so boxes don't overflow */
+
 * {
   box-sizing: border-box;
 }
+
+/* Page base: font, text color and the cream-to-tan background */
 
 body {
   margin: 0;
@@ -20,6 +26,8 @@ body {
   color: var(--text);
   background: linear-gradient(180deg, #fff9f0 0%, #f6e9d8 50%, #ecd8bf 100%);
 }
+
+/* Forces one font everywhere and kills italics (the <em> highlights stay upright) */
 
 button,
 input,
@@ -31,16 +39,22 @@ em {
   font-style: normal;
 }
 
+/* Links take the surrounding color, no underline by default */
+
 a {
   color: inherit;
   text-decoration: none;
 }
+
+/* Images fill their box and never stretch out of it */
 
 img {
   display: block;
   width: 100%;
   height: auto;
 }
+
+/* Heading sizes */
 
 h1, h2, h3, h4 {
   font-weight: 700;
@@ -57,9 +71,15 @@ p {
   margin: 0 0 14px;
 }
 
+/* ===== Small reusable pieces ===== */
+
+/* Standard spacing for every main section */
+
 .section-pad {
   padding: 60px 8%;
 }
+
+/* Small caps label above headings */
 
 .eyebrow {
   font-size: 13px;
@@ -68,6 +88,8 @@ p {
   color: var(--brown);
   margin-bottom: 8px;
 }
+
+/* Base button shape */
 
 .button {
   display: inline-block;
@@ -78,28 +100,41 @@ p {
   cursor: pointer;
 }
 
+/* White button for dark backgrounds */
+
 .button-light {
   background: var(--white);
   color: var(--text);
 }
 
+/* Brown button for light backgrounds */
 .button-dark {
   background: var(--brown);
   color: var(--white);
 }
 
+/* Slight fade when hovering a button */
+
 .button:hover {
   opacity: 0.85;
 }
+
+/* Underlined bold link */
 
 .text-link {
   font-weight: 700;
   text-decoration: underline;
 }
 
+/* White link variant for dark areas */
+
 .light-link {
   color: var(--white);
 }
+
+/* ===== Header and navigation ===== */
+
+/* White top bar that sticks while scrolling */
 
 .site-header {
   display: flex;
@@ -115,17 +150,23 @@ p {
   z-index: 10;
 }
 
+/* Logo and name sit side by side */
+
 .brand {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
+/* The big "A." logo letter means Ambercrust */
+
 .brand-mark {
   font-size: 30px;
   font-weight: 700;
   color: var(--brown);
 }
+
+/* Business name with the tiny tagline under it */
 
 .brand-name {
   font-size: 15px;
@@ -140,6 +181,9 @@ p {
   color: var(--muted);
 }
 
+/* Row of menu links */
+
+
 .main-nav {
   display: flex;
   align-items: center;
@@ -151,11 +195,15 @@ p {
   text-decoration: underline;
 }
 
+/* The link of the section you're currently viewing (set by script.js) */
+
 .main-nav a.active {
   font-weight: 700;
   color: var(--brown);
   text-decoration: underline;
 }
+
+/* "Find Ambercrust" button inside the nav */
 
 .nav-cta {
   background: var(--brown);
@@ -168,6 +216,8 @@ p {
   opacity: 0.85;
 }
 
+/* Phone menu button, hidden on desktop */
+
 .nav-toggle {
   display: none;
   background: var(--brown);
@@ -177,6 +227,10 @@ p {
   font-size: 14px;
   cursor: pointer;
 }
+
+/* ===== Hero (top banner) ===== */
+
+/* Full banner, other layers stack inside it */
 
 .hero {
   position: relative;
@@ -188,6 +242,8 @@ p {
   padding: 80px 8%;
 }
 
+/* Background photo */
+
 .hero-image {
   position: absolute;
   top: 0;
@@ -197,6 +253,8 @@ p {
   background: url("https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=2200&q=85") center / cover no-repeat;
 }
 
+/* Dark brown tint so the white text is readable over the photo */
+
 .hero-shade {
   position: absolute;
   top: 0;
@@ -205,6 +263,8 @@ p {
   left: 0;
   background: linear-gradient(90deg, rgba(40, 22, 12, 0.9) 0%, rgba(91, 47, 22, 0.6) 55%, rgba(40, 22, 12, 0.2) 100%);
 }
+
+/* Text block, sits above the photo and tint */
 
 .hero-content {
   position: relative;
@@ -219,12 +279,16 @@ p {
   max-width: 480px;
 }
 
+/* Button and link under the hero text */
+
 .hero-actions {
   display: flex;
   align-items: center;
   gap: 24px;
   margin-top: 24px;
 }
+
+/* Small note pinned to the bottom right corner */
 
 .hero-note {
   position: absolute;
@@ -238,9 +302,15 @@ p {
   margin: 0;
 }
 
+/* ===== Story section ===== */
+
+/* Semi-transparent white so the page gradient still shows through */
+
 .intro {
   background: rgba(255, 255, 255, 0.55);
 }
+
+/* Heading on the left, paragraphs on the right */
 
 .intro-main {
   display: grid;
@@ -252,6 +322,10 @@ p {
 .intro-text p {
   color: var(--muted);
 }
+
+/* ===== Menu section ===== */
+
+/* Heading on the left, short description on the right */
 
 .section-heading {
   display: flex;
@@ -268,9 +342,13 @@ p {
   font-size: 15px;
 }
 
+/* Space between Pastries and Coffee groups */
+
 .menu-category {
   margin-top: 35px;
 }
+
+/* Group title with a line under it */
 
 .category-heading {
   border-bottom: 1px solid var(--border);
@@ -288,6 +366,8 @@ p {
   margin: 4px 0 0;
 }
 
+/* Three cards per row */
+
 .menu-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -299,6 +379,8 @@ p {
   border: 1px solid var(--border);
 }
 
+/* Photos are cropped to the same height */
+
 .menu-item img {
   height: 200px;
   object-fit: cover;
@@ -307,6 +389,8 @@ p {
 .menu-item-info {
   padding: 16px;
 }
+
+/* Name on the left, price on the right */
 
 .menu-title {
   display: flex;
@@ -329,12 +413,16 @@ p {
   margin: 8px 0 10px;
 }
 
+/* Small badge listing allergens on each item */
+
 .allergen-tag {
   display: inline-block;
   background: var(--light);
   padding: 5px 8px;
   font-size: 12px;
 }
+
+/* ===== Allergen guide box ===== */
 
 .allergen-section {
   margin-top: 40px;
@@ -352,6 +440,8 @@ p {
   color: var(--muted);
 }
 
+/* Allergen name on the left, explanation on the right */
+
 .allergen-row {
   display: grid;
   grid-template-columns: 180px 1fr;
@@ -364,6 +454,8 @@ p {
 .allergen-row span {
   color: var(--muted);
 }
+
+/* Notice at the bottom of the allergen box */
 
 .allergen-warning {
   margin-top: 20px;
@@ -383,6 +475,11 @@ p {
   color: var(--muted);
 }
 
+/* ===== Quote band ===== */
+
+/* Dark brown strip with a centered slogan */
+
+
 .quote-band {
   background: linear-gradient(135deg, #4a2f20, #7a4b2f);
   color: var(--white);
@@ -401,9 +498,13 @@ p {
   letter-spacing: 1px;
 }
 
+/* ===== Values section ===== */
+
 .values {
   background: rgba(255, 255, 255, 0.55);
 }
+
+/* Roman numeral on the left, text on the right */
 
 .value-item {
   display: grid;
@@ -428,6 +529,10 @@ p {
   color: var(--muted);
 }
 
+/* ===== Services section ===== */
+
+/* Dark section, so text colors flip to light */
+
 .services {
   background: linear-gradient(135deg, #3b271c, #6b4129);
   color: var(--white);
@@ -446,11 +551,16 @@ p {
   color: #e7d9ca;
 }
 
+/* Four cards in a row */
+
 .service-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
 }
+
+/* Glass-like card: see-through white with a faint border */
+
 
 .service-card {
   background: rgba(255, 255, 255, 0.1);
@@ -469,6 +579,8 @@ p {
   text-decoration: underline;
 }
 
+/* ===== Feedback and contact ===== */
+
 .feedback {
   background: rgba(255, 255, 255, 0.55);
 }
@@ -477,11 +589,15 @@ p {
   background: rgba(246, 241, 234, 0.7);
 }
 
+/* Generic two-column split used by feedback and contact */
+
 .two-columns {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 40px;
 }
+
+/* Form layout: label above each field, fields full width */
 
 .simple-form label {
   display: block;
@@ -504,11 +620,14 @@ p {
   margin-top: 16px;
 }
 
+/* Message under the form: red for errors, green for success */
+
 .form-message {
   margin-top: 12px;
   font-size: 14px;
   font-weight: 700;
 }
+
 
 .form-message.error {
   color: #b00020;
@@ -517,6 +636,8 @@ p {
 .form-message.success {
   color: #2e7d32;
 }
+
+/* One submitted review in the list */
 
 .feedback-item {
   padding: 12px 0;
@@ -532,6 +653,10 @@ p {
   margin-bottom: 10px;
 }
 
+/* ===== Visit section ===== */
+
+/* Text on the left, photo on the right */
+
 .visit {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -543,6 +668,8 @@ p {
   color: var(--muted);
   max-width: 420px;
 }
+
+/* Location and "good to know" side by side */
 
 .visit-details {
   display: grid;
@@ -568,6 +695,8 @@ p {
   object-fit: cover;
 }
 
+/* White tag stuck to the photo's bottom left corner */
+
 .image-stamp {
   position: absolute;
   left: 0;
@@ -587,6 +716,10 @@ p {
   font-size: 20px;
   margin-top: 6px;
 }
+
+/* ===== Footer ===== */
+
+/* Logo on the left, tagline on the right, copyright row below */
 
 .site-footer {
   display: grid;
@@ -611,6 +744,9 @@ p {
   text-align: right;
 }
 
+/* Bottom row spans the full width, with a thin line above it */
+
+
 .footer-bottom {
   grid-column: 1 / -1;
   display: flex;
@@ -620,6 +756,8 @@ p {
   border-top: 1px solid rgba(255, 255, 255, 0.3);
   font-size: 12px;
 }
+
+/* ===== Tablet (1000px and below): tighter nav, 2 cards per row ===== */
 
 @media (max-width: 1000px) {
   .main-nav {
@@ -633,6 +771,8 @@ p {
   }
 }
 
+/* ===== Phone (700px and below): everything stacks in one column ===== */
+
 @media (max-width: 700px) {
   h1 { font-size: 34px; }
   h2 { font-size: 26px; }
@@ -640,6 +780,8 @@ p {
   .section-pad {
     padding: 40px 6%;
   }
+
+    /* Show the Menu button, hide the links until it's tapped */
 
   .nav-toggle {
     display: block;
@@ -654,6 +796,8 @@ p {
     font-size: 14px;
   }
 
+    /* Class added by script.js when the menu button is tapped */
+
   .main-nav.open {
     display: flex;
   }
@@ -667,6 +811,8 @@ p {
     margin-top: 8px;
     text-align: center;
   }
+
+  /* Hero: shorter, tint runs top to bottom instead of left to right */
 
   .hero {
     min-height: 480px;
@@ -687,6 +833,8 @@ p {
     right: auto;
   }
 
+   /* All multi-column layouts become one column */
+   
   .intro-main,
   .two-columns,
   .visit,
